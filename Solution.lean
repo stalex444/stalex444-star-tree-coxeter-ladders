@@ -2,10 +2,11 @@ module
 public import Mathlib
 public import StarTreeCoxeter
 public import StarTreeLimit
+public import StarTreeSpectral
 
 @[expose] public section
 /-!
-# Coxeter polynomials of the star trees `T(p,q,r)` and their limits — headline statements
+# Coxeter polynomials and spectral-radius limits of the star trees `T(p,q,r)` — headline statements
 
 Arms counted WITH the centre: `E_m = T(2,3,m−3)`, `D_n = T(2,2,n−2)`.
 `[m] = 1 + X + ⋯ + X^(m−1)`, `F_{p,q} = X^(p+q−2) − [p−1]·[q−1]`, `F^*` its reversal.
@@ -14,10 +15,10 @@ Arms counted WITH the centre: `E_m = T(2,3,m−3)`, `D_n = T(2,2,n−2)`.
    (Evripidou 2015, Thm 2.2(a), case `i = 0`; Gross–Hironaka–McMullen 2009, Prop. 4.2, base tree
    `(A_{p+q−1}, p)`).
 2. `star_limit_exists_unique` — for `(p,q) ≠ (2,2)`, `F_{p,q}` has exactly one root `L > 1`; `L < 2`.
-3. `star_ladder_limit` — the largest real eigenvalue `λ_r` of the Coxeter element of `T(p,q,r)`
-   exists for `r ≥ r₀`, lies in `(1, L)`, increases strictly in `r` and tends to `L`
-   (Evripidou 2015, Thm 2.3(1) and Lemma 3.3, where `λ_r` is the spectral radius — that
-   identification is cited: McMullen 2002, Prop. 5.3 and Cor. 5.4).
+3. `star_ladder_limit` — the positive eigenvalue `λ_r` of the Coxeter element of `T(p,q,r)`
+   exists for `r ≥ r₀`, lies in `(1, L)`, and bounds every complex characteristic-root
+   modulus. It is therefore the spectral radius, increases strictly in `r` and tends to
+   `L` (Evripidou 2015, Thm 2.3(1) and Lemma 3.3; McMullen 2002, Prop. 5.3 and Cor. 5.4).
 4. `star_limit_growth_equation` — for `τ > 0`, `F_{p,q}(τ) = 0` iff
    `(τ⁻¹ + ⋯ + τ^(−(p−1)))·(τ⁻¹ + ⋯ + τ^(−(q−1))) = 1`, the equation of the growth rate of the
    triangle Coxeter group `(p,q,∞)` (kernel-held in PALOMAR-2026-10-17-000013); only the
@@ -108,14 +109,14 @@ lemma eval_identity (p q r : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hr : 2 ≤ r)
   unfold Limit.Phi Limit.F Limit.Fs
   ring
 
-/-- **(3) The star ladder converges to `L(p,q)`.**  For `p, q ≥ 2` with `(p,q) ≠ (2,2)`, the
+/-- Real-root ladder used in the spectral theorem (3).  For `p, q ≥ 2` with `(p,q) ≠ (2,2)`, the
 Cartan matrices of `T(p,q,r)` as in (1), and `L > 1` a root of `F_{p,q}`: there are `r₀ ≥ 2` and
 `λ : ℕ → ℝ` such that for every `r ≥ r₀`, `λ_r ∈ (1, L)` is a root of the characteristic
 polynomial of the Coxeter element of `T(p,q,r)` and no real number above `λ_r` is a root (so
 `λ_r` is its largest real eigenvalue); `λ_r` is strictly increasing for `r ≥ r₀`; and
-`λ_r → L` (Evripidou 2015, Thm 2.3(1), where `λ_r` is the spectral radius; that `λ_r` bounds
-the modulus of every complex eigenvalue is NOT part of this statement). -/
-theorem star_ladder_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p = 2 ∧ q = 2))
+`λ_r → L`. The selected theorem `star_ladder_limit` below adds the complex-root
+modulus bound to this real-root statement. -/
+theorem star_ladder_real_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p = 2 ∧ q = 2))
     (A : (r : ℕ) → Matrix (Fin (p + q + r - 2)) (Fin (p + q + r - 2)) ℤ)
     (hA : ∀ (r : ℕ) (a b : Fin (p + q + r - 2)), A r a b =
       if (a : ℕ) = b then 2
@@ -155,6 +156,72 @@ theorem star_ladder_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p
     have h1 := hid y
     rw [h0, mul_zero] at h1
     exact Limit.lam_max hb hc hbc hL1 hL hr0 hr hy h1.symm
+
+/-- Evaluate an integer polynomial at a real number through either scalar field. -/
+lemma eval_int_complex_of_real (P : ℤ[X]) (x : ℝ) :
+    (P.map (Int.castRingHom ℂ)).eval (x : ℂ) =
+      (((P.map (Int.castRingHom ℝ)).eval x : ℝ) : ℂ) := by
+  have hcomp : Complex.ofRealHom.comp (Int.castRingHom ℝ) = Int.castRingHom ℂ := by
+    ext
+    simp
+  rw [← hcomp, ← Polynomial.map_map]
+  simpa using (Polynomial.eval_map_apply (f := Complex.ofRealHom)
+    (p := P.map (Int.castRingHom ℝ)) x)
+
+/-- **(3) The Coxeter spectral-radius ladder.** For every fixed nondegenerate
+pair of arms, the eventual positive characteristic root bounds the modulus of
+EVERY complex characteristic root. Its strict increase and limit are therefore
+statements about the actual spectral radius, not only the real spectrum.
+The Pisot property of the limit is not asserted. -/
+theorem star_ladder_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p = 2 ∧ q = 2))
+    (A : (r : ℕ) → Matrix (Fin (p + q + r - 2)) (Fin (p + q + r - 2)) ℤ)
+    (hA : ∀ (r : ℕ) (a b : Fin (p + q + r - 2)), A r a b =
+      if (a : ℕ) = b then 2
+      else if (((b : ℕ) = a + 1 ∧ (b : ℕ) ≠ r + p - 1) ∨ ((a : ℕ) = r - 1 ∧ (b : ℕ) = r + p - 1)) ∨
+          (((a : ℕ) = b + 1 ∧ (a : ℕ) ≠ r + p - 1) ∨ ((b : ℕ) = r - 1 ∧ (a : ℕ) = r + p - 1))
+        then -1 else 0)
+    (L : ℝ) (hL1 : 1 < L)
+    (hL : L ^ (p + q - 2) - (∑ i ∈ Finset.range (p - 1), L ^ i) * (∑ i ∈ Finset.range (q - 1), L ^ i) = 0) :
+    ∃ lam : ℕ → ℝ, ∃ r0 : ℕ, 2 ≤ r0 ∧
+      (∀ r, r0 ≤ r →
+        (1 < lam r ∧ lam r < L) ∧
+        ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
+            1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
+              (Int.castRingHom ℝ)).eval (lam r) = 0 ∧
+        ∀ y : ℝ, lam r < y →
+          ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
+            1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
+              (Int.castRingHom ℝ)).eval y ≠ 0) ∧
+      (∀ r, r0 ≤ r → ∀ z : ℂ,
+        ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
+            1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
+              (Int.castRingHom ℂ)).eval z = 0 → ‖z‖ ≤ lam r) ∧
+      (∀ r, r0 ≤ r → lam r < lam (r + 1)) ∧
+      Tendsto lam atTop (nhds L) := by
+  obtain ⟨lam, r0, hr02, hlam, hstep, hlim⟩ :=
+    star_ladder_real_limit p q hp hq hpq A hA L hL1 hL
+  refine ⟨lam, r0, hr02, hlam, ?_, hstep, hlim⟩
+  intro r hr z hz
+  by_contra hbound
+  have hlarge : lam r < ‖z‖ := lt_of_not_ge hbound
+  have hnorm : 1 < ‖z‖ := (hlam r hr).1.1.trans hlarge
+  have hpos := StarSpectral.root_pos_real_of_one_lt_norm p q r hp hq
+    (by omega) (A r) (hA r) z hz hnorm
+  have hreal : z = (z.re : ℂ) := by
+    apply Complex.ext <;> simp [hpos.1]
+  have habs : ‖z‖ = z.re := by
+    calc
+      ‖z‖ = ‖(z.re : ℂ)‖ := congrArg norm hreal
+      _ = z.re := by rw [Complex.norm_real, Real.norm_of_nonneg hpos.2.le]
+  have hroot :
+      ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
+          1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
+            (Int.castRingHom ℝ)).eval z.re = 0 := by
+    apply Complex.ofReal_injective
+    have hz' := hz
+    rw [hreal, eval_int_complex_of_real] at hz'
+    simpa only [Complex.ofReal_zero] using hz'
+  exact (hlam r hr).2.2 z.re (by simpa only [habs] using hlarge) hroot
 
 /-- **(4) The ladder equation is equivalent to the growth-rate equation of the triangle groups
 `(p,q,∞)`** (kernel-held in PALOMAR-2026-10-17-000013; only the equivalence is proved here).

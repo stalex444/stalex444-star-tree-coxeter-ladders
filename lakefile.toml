@@ -1,5 +1,5 @@
 name = "star_ladders"
-defaultTargets = ["CoxElt", "StarTreeDet", "StarTreeCoxeter", "StarTreeLimit", "Challenge", "Solution"]
+defaultTargets = ["CoxElt", "StarTreeDet", "StarTreeCoxeter", "StarTreeLimit", "SpectrumAux", "CoxeterSpectrum", "StarTreeSpectral", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -17,6 +17,15 @@ name = "StarTreeCoxeter"
 
 [[lean_lib]]
 name = "StarTreeLimit"
+
+[[lean_lib]]
+name = "SpectrumAux"
+
+[[lean_lib]]
+name = "CoxeterSpectrum"
+
+[[lean_lib]]
+name = "StarTreeSpectral"
 
 [[lean_lib]]
 name = "Challenge"

@@ -1,76 +1,80 @@
-BUILD RECORD — Coxeter polynomials of the star trees T(p,q,r) and their limits
-Generated 2026-11-27; regenerated the same day after the review text fixes (docstrings and
-metadata only; no compared statement and no proof changed).
+BUILD RECORD — Coxeter polynomials and spectral-radius limits of three-arm star trees
+Updated 2026-11-27 for the strengthened spectral-radius statement.
+
+BASELINE
+  Repository: stalex444/stalex444-star-tree-coxeter-ladders
+  Previous public commit: 088fcad9c9137b80e901e7b0aa4d05a7a3f5ce62
+  Its successful preflights concern the prior largest-real-root surface.
 
 TOOLCHAIN
-  lean-toolchain : leanprover/lean4:v4.35.0-rc2
-  lean --version : Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
-  Mathlib rev    : 065356127b1dc0016f66b7283ce0ce2c4055aa55
-  lake-manifest (package name "star_ladders"):
-  mathlib          065356127b1dc0016f66b7283ce0ce2c4055aa55
-  plausible        e50948299c4dc4a4c21b1c34b6a6a4fddc19f912
-  LeanSearchClient 95e037bfdc31d3916ac615446847fb01960e2719
-  importGraph      10930f8138f0462dbd744a91fc03a16fae0e046f
-  proofwidgets     4c70ac059693669e5756e32a7a94b57ee1e99dc5
-  aesop            75d936c7af167cc93fac0d31237682fc2204591d
-  Qq               786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334
-  batteries        ed9b316aabe389fec1ef43c3326ab48c7e59be42
-  Cli              2842b9871b04862f944c032e34052cb9448ccb71
-  Build method: `lake build` in the package directory, with each .lake/packages/<pkg> an
-  ephemeral, build-machine-only symlink to a checkout at the identical manifest revisions (no
-  Mathlib download, no `lake update`). .lake is ignored (.gitignore) and is not part of the
-  package; from a clean clone, run `lake exe cache get`, then `lake build`. .lake/build was
-  deleted and recreated for the final build, so every project .olean was produced by
-  4.35.0-rc2 from the current sources. The same development, without the module-system header,
-  was also built green on Lean 4.31.0 before the port; no proof changed in the port.
+  Lean: 4.35.0-rc2, commit 11acb17ec6b07a8f9e9173e6845197929540936b
+  Mathlib: 065356127b1dc0016f66b7283ce0ce2c4055aa55
+  Dependency revisions remain pinned in lake-manifest.json.
 
-BUILD RESULT (final `lake build`, all defaultTargets, fresh .lake/build): Build completed
-successfully (8942 jobs).
-  ⚠ [8931/8942] Built Challenge (5.8s)
-  ✔ [8933/8942] Built CoxElt (7.1s)
-  ⚠ [8935/8942] Built StarTreeDet (13s)
-  ⚠ [8937/8942] Built StarTreeCoxeter (7.3s)
-  ⚠ [8939/8942] Built StarTreeLimit (8.7s)
-  ℹ [8941/8942] Built Solution (5.5s)
-  (warnings: the five Challenge placeholders, unused-section-variable and deprecated-alias
-  lints in the proof modules; no errors.)
+FRESH LOCAL KERNEL CHECK
+  All nine project modules were compiled from the current source with the pinned
+  Lean executable, using output-producing lean -o invocations in dependency order.
+  Mathlib and its dependencies were restored from the exact pinned official cache.
+  Every module returned exit 0:
+    CoxElt, StarTreeDet, StarTreeCoxeter, StarTreeLimit, SpectrumAux,
+    CoxeterSpectrum, StarTreeSpectral, Solution, Challenge.
+  Compilation warnings in unchanged modules are deprecation/unused-variable lints.
+  Challenge has exactly five intended proof placeholders; Solution has none.
 
-COMPARED STATEMENTS: 5 (comparator.json); permitted axioms propext, Quot.sound, Classical.choice
-#print axioms (Solution.lean, final build):
-  'StarLadders.star_coxeter_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'StarLadders.star_limit_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'StarLadders.star_ladder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'StarLadders.star_limit_growth_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'StarLadders.star_limit_plastic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPARED STATEMENTS AND AXIOMS
+  Five selected theorem names are unchanged. Statement (3), star_ladder_limit,
+  is strengthened by a bound on every complex characteristic-root modulus.
+  The previous real-root theorem is retained as star_ladder_real_limit, an
+  internal proof step rather than a separately selected declaration.
+  #print axioms on the freshly compiled Solution returned:
+    'StarLadders.star_coxeter_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'StarLadders.star_limit_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'StarLadders.star_ladder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'StarLadders.star_limit_growth_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'StarLadders.star_limit_plastic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-STATEMENT IDENTITY CHECK: a check file (kept outside the package) imports Solution, re-elaborates
-the full Challenge.lean statement block inside `namespace ChallengeCopy`, and compares
-ConstantInfo.type and levelParams of every comparator name with the Solution constant by Expr
-equality. Output: "statement check: 5/5 compared statements elaborate to identical types"
+STATEMENT AND SOURCE CHECKS
+  Challenge/Solution theorem signature text: identical 5/5.
+  Comparator order and formalization.yaml alignment order: identical 5/5.
+  All selected metadata statuses: proved. ArXiv categories: math.GR, math.SP.
+  No sorry/admit/native_decide/custom axiom/implemented_by/extern in proof sources.
+  Every committed Lean source starts with module and is below the source-line cap.
+  Challenge uses only Mathlib imports and contains 136 lines (below its stricter cap).
 
-SORRY COUNT (non-comment lines): Challenge.lean 5 (one placeholder per compared statement); all other
-  .lean files: 0
-NATIVE_DECIDE COUNT: 0 (all files)
-axiom/opaque/admit/implemented_by/@[extern] declarations: 0
+FULL PALOMAR PREFLIGHT
+  The complete reusable workflow runs on every push to main and can also be
+  manually dispatched for a full public commit SHA. Both workflow and pipeline
+  are pinned to 046554302064b2c83c2b924bea6db87fc5900c68, mode full, profile
+  palomar-standard-v1, comparator.json, request_id starspectra1.
+  The workflow report supplies exact-commit comparison, source-provenance checks
+  and independent-kernel results. This local record does not substitute for it.
+  Require status: pass for the submitted commit.
+  Workflow: https://github.com/stalex444/stalex444-star-tree-coxeter-ladders/actions/workflows/palomar-preflight.yml
 
-PROVENANCE: CoxElt.lean is byte-identical to the Coxeter-element module of the registered entry
-  PALOMAR-2026-09-01-000005 (version-2 tree 84b364a and version-3 tree 1a85306), apart from the
-  file name (same SHA-256).
+PROVENANCE
+  CoxElt.lean is unchanged from the baseline and from the related Mahler module
+  in registered version 2 (apart from its filename). The old Mahler mirror/D_n
+  candidate at 1a85306 is not represented here as a registered version 3.
+  The spectral helper modules and strengthened selected statement were added
+  with ChatGPT assistance; mathematical sources and overlap are in the metadata.
 
 SHA-256 (Lean sources)
-  cfff7c3a7c50e577c87dd4904d43c17362562275aca591f55a9b19ab2b45e11b  Challenge.lean
+  49fc381f51ca2bb2950b93d34be2cb6be5aa1b031d36f3c38eaf78e3f7d34266  Challenge.lean
   f5d55defaa0c63d30a09f3be25c5f66421f5da17a421e4b5753a17dc52603f23  CoxElt.lean
-  0f5596b09b6dd533b7dc37054f9fd0d68968228f3906d0143d14e3b51708419c  Solution.lean
+  7e6af249cfb4faba4e0b21ab4fac17b311c295339042897281c2a7a0368e0bb5  CoxeterSpectrum.lean
+  90157270003cb3182b8117833b9367a5bbcd025b30af8af5e55f6669a51c5a97  Solution.lean
+  bfedc0fe6901cf7251cb86d07020ca16c626e9d1c17d209eec278fb7d2cbabeb  SpectrumAux.lean
   49d78c8048edbd5c5bb8614cbe51fd384c0a71652ed37e059ce038a6fa8abe40  StarTreeCoxeter.lean
   2c628bec3cec93fed9ab25e3404113ed301acdfc7be6f0117a3b9cfea01087ca  StarTreeDet.lean
   b5ebf93a926128e268dbf1011680020a55ee1b4905eda88ac1fcf8291701117a  StarTreeLimit.lean
+  fdc6185ff9e0b7dc42ee6658e42874e964458b311dde04850ae9e886a35edfad  StarTreeSpectral.lean
 SHA-256 (package metadata)
   82a2d82844b665776820241c921642ac5ff86fbecdfd28e2b06cf0c680453ede  comparator.json
-  cc72bc3e020d3d646ee88816b96c4dd5f9e9d49fe9516151a895f27521319bac  formalization.yaml
-  074932d1ff86e629e0b99d206f25a54db5fd916fd95f3d7aebe6c5e727f26472  README.md
+  77ac1f79146d09f5eed9e3ccf8a933f593a3fdddb932d6a889457185268c4787  formalization.yaml
+  82aefcdc8f8d3ff5423f3a763489465b035134009120f8e5a83b01eee7e79224  README.md
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
-  555df28c63bd3d20a362d4efe266adf767ee5162dcb56c0a2d473c0a2e5844b0  lakefile.toml
+  59efcbfcff3bf7f22c2d8bd6a88a6c8292023f242c941a939d62a2ec3ad31c42  lakefile.toml
   002b756c0c6e2a6159abcea66cd4ad8ae52728aa7af0eea8109a19560066502d  lake-manifest.json
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
-  a8a857e1561470642021bbb55937ffc9455edff0be3350eaaaf3ef59478d05b0  .github/workflows/palomar-preflight.yml
+  03f4436bed0a45b322c26caa7e1eb64bed19c354bdca8fcafbe7eac38551354c  .github/workflows/palomar-preflight.yml

@@ -3,7 +3,7 @@ public import Mathlib
 
 @[expose] public section
 /-!
-# Coxeter polynomials of the star trees `T(p,q,r)` and their limits
+# Coxeter polynomials and spectral-radius limits of the star trees `T(p,q,r)`
 
 `T(p,q,r)` is the star tree with three arms of `p`, `q`, `r` nodes, each arm COUNTED WITH the
 centre, so `E_m = T(2,3,m−3)` and `D_n = T(2,2,n−2)`.  With `[m] = 1 + X + ⋯ + X^(m−1)` and
@@ -17,11 +17,11 @@ centre, so `E_m = T(2,3,m−3)` and `D_n = T(2,2,n−2)`.  With `[m] = 1 + X + �
 2. `star_limit_exists_unique`: for `(p,q) ≠ (2,2)`, `F_{p,q}` has exactly one real root
    `L(p,q) > 1`, and `L(p,q) < 2` (Evripidou 2015, Thm 2.3(1); this restates statements of
    PALOMAR-2026-10-17-000013 through (4)).
-3. `star_ladder_limit`: the largest real eigenvalue `λ_r` of `c` exists for `r ≥ r₀`, lies in
-   `(1, L)`, increases strictly in `r` and tends to `L(p,q)` (Evripidou 2015, Thm 2.3(1),
-   pp. 215–216, and Lemma 3.3 for the monotonicity; there `λ_r` is the spectral radius, a
-   reading cited, not compared, here: McMullen, Publ. Math. IHES 95 (2002), Prop. 5.3 and
-   Cor. 5.4).
+3. `star_ladder_limit`: the positive eigenvalue `λ_r` of `c` exists for `r ≥ r₀`, lies in
+   `(1, L)`, and bounds the modulus of every complex characteristic root. Thus `λ_r` is
+   the spectral radius; it increases strictly in `r` and tends to `L(p,q)` (Evripidou 2015,
+   Thm 2.3(1), pp. 215–216, and Lemma 3.3; spectral control: McMullen, Publ. Math. IHES 95
+   (2002), Prop. 5.3 and Cor. 5.4, proved here for the explicit star-tree ordering).
 4. `star_limit_growth_equation`: for `τ > 0`, `F_{p,q}(τ) = 0` if and only if
    `(τ⁻¹ + ⋯ + τ^(−(p−1)))·(τ⁻¹ + ⋯ + τ^(−(q−1))) = 1`, the equation of the growth rate of the
    triangle Coxeter group `(p,q,∞)` (kernel-held in PALOMAR-2026-10-17-000013; this statement
@@ -85,8 +85,9 @@ Cartan matrices of `T(p,q,r)` as in (1), and `L > 1` a root of `F_{p,q}`: there 
 `λ : ℕ → ℝ` such that for every `r ≥ r₀`, `λ_r ∈ (1, L)` is a root of the characteristic
 polynomial of the Coxeter element of `T(p,q,r)` and no real number above `λ_r` is a root (so
 `λ_r` is its largest real eigenvalue); `λ_r` is strictly increasing for `r ≥ r₀`; and
-`λ_r → L` (Evripidou 2015, Thm 2.3(1), where `λ_r` is the spectral radius; that `λ_r` bounds
-the modulus of every complex eigenvalue is NOT part of this statement). -/
+`λ_r → L`. Every complex characteristic root has modulus at most `λ_r`, so this is the
+spectral radius (Evripidou 2015, Thm 2.3(1); McMullen 2002, Prop. 5.3 and Cor. 5.4).
+The Pisot property of `L` and an explicit onset threshold are not asserted. -/
 theorem star_ladder_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p = 2 ∧ q = 2))
     (A : (r : ℕ) → Matrix (Fin (p + q + r - 2)) (Fin (p + q + r - 2)) ℤ)
     (hA : ∀ (r : ℕ) (a b : Fin (p + q + r - 2)), A r a b =
@@ -106,6 +107,10 @@ theorem star_ladder_limit (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) (hpq : ¬ (p
           ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
             1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
               (Int.castRingHom ℝ)).eval y ≠ 0) ∧
+      (∀ r, r0 ≤ r → ∀ z : ℂ,
+        ((Matrix.charpoly ((List.finRange (p + q + r - 2)).map (fun i =>
+            1 - Matrix.diagonal (fun b => if b = i then 1 else 0) * A r)).prod).map
+              (Int.castRingHom ℂ)).eval z = 0 → ‖z‖ ≤ lam r) ∧
       (∀ r, r0 ≤ r → lam r < lam (r + 1)) ∧
       Tendsto lam atTop (nhds L) := by
   sorry

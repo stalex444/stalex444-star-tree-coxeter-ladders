@@ -1,17 +1,20 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
-# Review status: self-assessed by the author, with an in-house adversarial
-# mock-referee pass and a full-text source check applied to this surface
-# before submission (see the review block below). Built on Lean
-# 4.35.0-rc2 / Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55, the pin
-# of PALOMAR-2026-09-01-000005 versions 2 and 3.
+# This revision strengthens statement (3). All nine project modules were
+# freshly compiled on 2026-11-27; all five selected axiom audits passed.
+# The pinned full Palomar preflight separately checks the exact public commit.
+# Review is author-directed self-assessment with automated assistance,
+# not external peer review (see the automation and review blocks below).
+# Lean 4.35.0-rc2 / Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
+# matches the registered version 2 of PALOMAR-2026-09-01-000005.
 
 project:
-  name: "Coxeter polynomials of the star trees T(p,q,r) and their limits"
+  name: "Coxeter polynomials and spectral-radius limits of three-arm star trees"
   description: >-
-    Kernel-checked certificates for the Coxeter elements of the star
-    trees T(p,q,r) — three arms of p, q, r nodes, each counted WITH the
-    centre, so E_m = T(2,3,m-3) and D_n = T(2,2,n-2). With
+    The exact Coxeter-polynomial formula for the star trees T(p,q,r)
+    and the convergence of their spectral radii as one arm grows.
+    The three arms have p, q, r nodes, each counted WITH the centre,
+    so E_m = T(2,3,m-3) and D_n = T(2,2,n-2). With
     [m] = 1 + X + ... + X^(m-1) and F_{p,q} = X^(p+q-2) - [p-1][q-1],
     five compared theorems: (1) for all p, q, r >= 2, with the
     generalized Cartan matrix given entrywise and the Coxeter element the
@@ -21,17 +24,26 @@ project:
     has exactly one real root L(p,q) > 1, and L(p,q) < 2; (3) for
     (p,q) != (2,2) there are r0 >= 2 and lambda_r, the largest real
     eigenvalue of the Coxeter element of T(p,q,r) for r >= r0, with
-    lambda_r in (1, L), strictly increasing in r, tending to L(p,q);
+    lambda_r in (1, L), every complex characteristic root z satisfying
+    norm(z) <= lambda_r, strict increase in r, and convergence to
+    L(p,q); thus these lambda_r are the Coxeter spectral radii;
     (4) for tau > 0, F_{p,q}(tau) = 0 if and only if
     (tau^-1 + ... + tau^-(p-1)) (tau^-1 + ... + tau^-(q-1)) = 1, the
     equation of the growth rate of the triangle Coxeter group (p,q,inf)
     (kernel-held in PALOMAR-2026-10-17-000013; only the equivalence of
     the two equations is proved here); (5) for rho the real root of
     x^3 = x + 1, rho <= L(p,q), with equality exactly at (p,q) = (2,3)
-    and (3,2). Every statement is classical (sources below); (2) and (5)
-    restate, through (4), statements of PALOMAR-2026-10-17-000013, and
-    are compared here with that overlap disclosed. The contribution is
-    the kernel certificate. The compared statements use only core Mathlib
+    and (3,2). These are classical results about Coxeter transformations
+    and spectral limits of trees, relevant to Coxeter groups, spectral
+    graph theory, and the study of Salem and Pisot limits. The
+    all-parameter formula and one-arm spectral limit are main subjects
+    of Evripidou's paper; this package treats its three-arm i = 0
+    family, extending the previously formalized E_m sequence to each
+    fixed (p,q). Statements (2), (4) and (5) characterize and compare
+    those limits. Through (4), (2) and (5) restate results of
+    PALOMAR-2026-10-17-000013; that overlap is disclosed. No mathematical
+    novelty or formalization priority is claimed. The compared
+    statements use only core Mathlib
     vocabulary (Matrix.charpoly, Matrix.diagonal, List.finRange /
     List.prod, Finset.range and Finset.Icc sums, Polynomial.reverse,
     Polynomial.map, Polynomial.eval, Filter.Tendsto, nhds) — zero custom
@@ -43,7 +55,7 @@ project:
     - "Stephanie Alexander"
 
 classification:
-  arxiv: ["math.GR", "math.NT", "math.CO", "math.RT"]
+  arxiv: ["math.GR", "math.SP"]
   msc2020: ["20F55", "11R06", "05C50", "15A18", "05C05"]
 
 sources:
@@ -73,10 +85,11 @@ sources:
       rho(cox_{D_n}) = 1; Ex. 2.6, p. 217: cox_{D_n} = t^n + t^(n-1) + t
       + 1). Lemma 3.3 (p. 219), used in that proof, is the monotonicity
       of the spectral radius in r (non-strict, strict unless the tree is
-      cyclotomic). Compared statement (3) is the convergence for the
-      largest real eigenvalue, with its strict increase proved here
-      directly from (1); that this eigenvalue is the spectral radius, and
-      the Pisot property, are cited, not formalized.
+      cyclotomic). Compared statement (3) is this spectral-radius limit:
+      strict increase is proved directly from (1), and a bound on all
+      complex characteristic roots identifies the largest real
+      eigenvalue with the spectral radius. Only the Pisot property of
+      the limit remains cited rather than formalized.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Cyclotomic factors of Coxeter polynomials"
@@ -134,12 +147,13 @@ sources:
     id: "Publications Mathematiques de l'IHES 95 (2002), 151-183"
     type: "article"
     location: "https://doi.org/10.1007/s102400200001"
-    relationship: "background"
+    relationship: "independently-proves"
     note: >-
       Thm 7.4 (p. 178): the spectral radii of Y_{2,3,n} increase to the
       plastic number; Thm 7.6 (p. 179): the only irreducible Coxeter
-      systems with spectral radius in (1, plastic) are Y_{2,4,5} and
-      Y_{2,3,n}, n >= 7 (Y_{p,q,r} is our T(p,q,r)). With the
+      systems with bicolored eigenvalue beta(W,S) in (1, plastic) are
+      Y_{2,4,5} and Y_{2,3,n}, n >= 7 (Y_{p,q,r} is our T(p,q,r));
+      for these trees beta(W,S) equals the Coxeter spectral radius. With the
       monotonicity in r these give the ladder form of compared statement
       (5); its triangle-group form is Kellerhals 2013 and Floyd 1992
       (below). (5) is re-proved here from F alone, and the classification
@@ -148,7 +162,14 @@ sources:
       conjugacy class, citing Humphreys 1990, Section 3.16): the spectrum
       of a bicolored Coxeter element lies in S^1 union R^+, and its
       spectral radius, when > 1, is an eigenvalue, hence the largest real
-      one. Cited for the spectral-radius reading of (3).
+      one. For the displayed node order, the spectral bound in (3) is
+      independently proved using Howlett's determinant pencil, an
+      integer-height diagonal conjugation, and the real spectrum of a
+      symmetric adjacency matrix. The exported general lemma says that
+      a characteristic root outside the unit circle is positive real;
+      real-root maximality then gives the modulus bound in (3). The
+      general conjugacy theorem and Salem-number classification are not
+      selected claims here.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Coxeter groups and M-matrices"
@@ -229,31 +250,37 @@ sources:
     author_endorsement: "n/a"
 
 related_formalizations:
-  - id: "https://github.com/leanprover-community/mathlib4 (Matrix.det, Matrix.det_succ_row_zero, Matrix.det_submatrix_equiv_self, Matrix.charpoly, Polynomial.reverse/reflect, intermediate value theorem, sSup/compactness, monotone convergence)"
+  - id: "https://github.com/leanprover-community/mathlib4 (Matrix.det, Matrix.det_succ_row_zero, Matrix.det_submatrix_equiv_self, Matrix.charpoly, Hermitian matrices, Polynomial.reverse/reflect, intermediate value theorem, sSup/compactness, monotone convergence)"
     relationship: "builds-on"
     note: >-
-      Mathlib has no Coxeter elements of generalized Cartan matrices, no
-      Coxeter polynomials and no star-tree determinants (checked at the
-      pin); the determinant recurrence, the bridge and the limit are this
-      package's formalization of the classical statements above.
-  - id: "Registered entry PALOMAR-2026-09-01-000005 (stalex444/mahler-minimizer-compositum), version 2 revision 84b364a and version 3 revision 1a85306"
+      Uses Mathlib's determinant, polynomial, topology, order and
+      Hermitian-matrix APIs. The Coxeter-element determinant bridge,
+      star-tree determinant recurrence, spectral bound and limit proofs
+      are provided by this repository; its CoxElt module is inherited
+      from the related Mahler repository as recorded below.
+  - id: "Registered entry PALOMAR-2026-09-01-000005 (https://github.com/stalex444/mahler-minimizer-compositum), version 2 revision 84b364a5f98daefc1be387ae0aeb3d39866eca79"
     relationship: "other"
     note: >-
-      Its compared statements (18), (20) and (21) concern the E_m =
-      T(2,3,m-3) case. (18) is the Coxeter polynomial identity for m >= 4;
-      (1) here at (p,q) = (2,3) with m = r + 3 is (18) for m >= 5, with the
-      same node labelling and the same right-hand side (F_{2,3} = X^3 - X
-      - 1, F* = 1 - X^2 - X^3). (20) is the increase of the leading real
-      eigenvalue to the plastic number, with the explicit threshold
-      m >= 10 (r >= 7) and the lower bound 117/100; it is stronger than,
-      and implies, (3) here at (2,3). (21) (coxeter_E_spectrum) holds, for
-      m >= 10, the spectral-radius reading of (3) at (2,3), which is cited,
-      not formalized, here. Version 3 adds the D_n = T(2,2,n-2) case: its
-      statement (31) is (1) here at (2,2), giving (X^2 - 1)(X^(r+1) + 1);
-      its statement (32), the unit-circle corollary, has no counterpart
-      here. These special cases are not re-claimed. The module CoxElt is
-      that entry's Coxeter-element module, byte-identical apart from the
-      file name at both revisions (SHA-256 f5d55def...3f23, BUILD.txt).
+      Registered version 2's compared statements (18), (20) and (21)
+      concern E_m = T(2,3,m-3). (18) is the Coxeter polynomial identity
+      for m >= 4; (1) here at (p,q) = (2,3), m = r + 3, is its m >= 5
+      case, with the same node labelling and right-hand side:
+      F_{2,3} = X^3 - X - 1 and F* = 1 - X^2 - X^3. Together, (20) and
+      (21) imply (3) here at (2,3): (20) gives increase to the plastic
+      number with the stronger threshold m >= 10 (r >= 7) and lower
+      bound 117/100, and (21) gives spectral dominance. This package
+      extends the formula and spectral limit to each fixed (p,q).
+      The unregistered proposal at revision
+      1a85306b04fb78a47ea5526c840105b46eec7a32 selected the D_n =
+      T(2,2,n-2) formula and a unit-circle corollary. The revised version 3
+      candidate at ab5420bce3edf3182a5216c22a81d40731edd8b9 instead selects
+      25 statements, adding cyclotomic classification and Salem
+      minimal-polynomial results; the mirror/D_n material is auxiliary.
+      Neither candidate is identified here as a registered version.
+      These special cases are disclosed overlap. The inherited CoxElt
+      module is that entry's Coxeter-element module, byte-identical
+      apart from the file name in the baseline version (SHA-256 recorded
+      in BUILD.txt).
   - id: "Registered entry PALOMAR-2026-10-17-000013 (https://github.com/stalex444/triangle-group-growth, commit 874b6a2)"
     relationship: "other"
     note: >-
@@ -275,18 +302,22 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized, 5 compared theorems, hypotheses inline. Cited, not
-    formalized: that the largest real eigenvalue lambda_r of (3) is the
-    spectral radius of the Coxeter element (every complex eigenvalue has
-    modulus at most lambda_r; McMullen 2002 Prop. 5.3 and Cor. 5.4; the
-    limit is stated for the spectral radius in Evripidou 2015
-    Thm 2.3(1); at (p,q) = (2,3) this reading is kernel-held, for
-    m >= 10, by statement (21) of PALOMAR-2026-09-01-000005), and that
-    L(p,q) is a Pisot number (Evripidou 2015 Thm 2.3(1), (p,q) !=
-    (2,2); Floyd 1992 Theorem). The threshold r0 of (3) is existential.
+    Formalized: five selected theorems, with hypotheses inline.
+    All nine project modules freshly compiled on the pinned Lean toolchain;
+    the five selected declarations use only the permitted standard axioms. Statement (3)
+    retains real-root existence and maximality, the interval (1,L),
+    strict increase and convergence, and adds the bound norm(z) <=
+    lambda_r for every complex characteristic root at each r >= r0.
+    It therefore concerns the Coxeter spectral radii for the explicit
+    node ordering. The threshold r0 is existential, and convergence
+    is for each fixed (p,q), not uniform over these parameters.
+    The Pisot property of L(p,q) remains cited, not formalized
+    (Evripidou 2015 Thm 2.3(1), (p,q) != (2,2); Floyd 1992 Theorem).
+    No Salem-number claim for the finite members is selected.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
+  # Counts and axioms above were rechecked for the strengthened revision.
   # #print axioms for all five compared theorems (Solution.lean, BUILD.txt).
 
 automation:
@@ -295,20 +326,23 @@ automation:
       models: ["Anthropic Claude (Opus-class, 2026)"]
       framework: "Claude Code"
       tool_setup: >-
+        Original development, before the present spectral strengthening:
         AI-assisted proof drafting and error-loop iteration against lake
-        build; every compared declaration kernel-checked and axiom-audited
+        build; every original compared declaration was kernel-checked
+        and axiom-audited
         (#print axioms: propext, Classical.choice, Quot.sound). The
         determinant closed form and the identity (1) were checked by exact
         computation (sympy, all arm lengths up to 4 off the centre) before
-        formalization. The development was built first on Lean 4.31.0 and
+        formalization. That version was built first on Lean 4.31.0 and
         then on the pinned Lean 4.35.0-rc2 / Mathlib 0653561, unchanged
-        apart from the module-system header. Before submission the
-        source statements, theorem numbers and page locations were checked
+        apart from the module-system header. Its source statements,
+        theorem numbers and page locations were checked
         against the full texts (Evripidou's journal version, the
         Gross-Hironaka-McMullen manuscript, Floyd, Kellerhals, McMullen)
         and an adversarial mock-referee pass was applied, both by the same
         kind of AI-assisted agent, 2026-11-27; their corrections are
-        applied to the text, and no compared statement changed.
+        applied to the original text without changing its compared
+        statements.
       cost:
         wall_time: "one session, 2026-11-27"
         spend_usd: "subscription-based"
@@ -320,6 +354,33 @@ automation:
         arm swap reducing every arm to at most one node, Howlett's
         identity, the reversal of F, and the sSup root, monotone step and
         power-blowup limit for (3).
+    - method: "agent"
+      models: ["OpenAI ChatGPT (GPT-6 Astra Pro)"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        This spectral revision: proof assistance for SpectrumAux,
+        CoxeterSpectrum and StarTreeSpectral, extending statement (3)
+        with a modulus bound for every complex characteristic root.
+        Parallel automated code and mathematical reviews, source checks,
+        research-interest framing, and correction of related-entry and
+        agent provenance. The general spectral argument uses the
+        inherited Howlett determinant identity, an integer-height
+        diagonal conjugation and Hermitian spectral theory. The star
+        instance combines outside-unit-circle positive reality with the
+        existing largest-real-root theorem. Fresh output-producing
+        compilation of all nine project modules succeeded on the pinned
+        toolchain. All five axiom audits contain only propext,
+        Classical.choice and Quot.sound; all five Challenge/Solution
+        statement signatures are literal matches. The repository also
+        runs the pinned full Palomar preflight on each public main commit.
+        This is automated assistance, not external mathematical peer review.
+      prompting_notes: >-
+        Preserve five selected statements and their names; strengthen
+        star_ladder_limit from largest-real-root convergence to an
+        actual spectral-radius statement. Retain the explicit node
+        ordering, existential threshold and fixed-(p,q) convergence.
+        Do not claim a Pisot limit, a Salem finite-member theorem, an
+        exact threshold, uniform convergence, or mathematical novelty.
     - method: "manual"
       models: []
       framework: "n/a"
@@ -334,18 +395,28 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "subscription-based"
   notes: >-
-    Human-directed, machine-verified workflow: the author fixes targets
-    and statement scope; AI assistance drafts and repairs proofs and
-    checks the sources; the Lean kernel is the acceptance criterion.
+    Human-directed workflow: the author fixes targets and statement
+    scope; AI assistance drafts and repairs proofs and checks sources.
+    Original Claude development and the new ChatGPT spectral revision
+    are recorded separately. Fresh Lean compilation and the selected
+    axiom audits succeeded for the strengthened revision. The full
+    Palomar workflow provides a separate exact-commit comparison and
+    independent-kernel check. Neither automated review is represented
+    as external human peer review.
 
 fidelity:
   divergences: >-
-    (i) Statement (3) is about the largest real eigenvalue lambda_r: for
-    r >= r0 it is a root of the characteristic polynomial, no real number
-    above it is a root, it lies in (1, L), increases strictly and tends to
-    L. The sources state the limit for the spectral radius; the
-    identification of lambda_r with the spectral radius is cited, not
-    formalized. (ii) r0 is existential. For small r the tree can be of
+    (i) Statement (3) identifies the largest real eigenvalue lambda_r
+    with the spectral radius: for r >= r0 it is a real characteristic
+    root, no real number above it is a root, every complex
+    characteristic root z has norm(z) <= lambda_r, and lambda_r lies
+    in (1,L), increases strictly and tends to L. The added complex-root
+    bound matches the sources' spectral-radius conclusion. It is
+    proved for the displayed matrix order by a direct linear-algebra
+    argument, not by formalizing conjugacy of all Coxeter-element orders.
+    The sources' Pisot and Salem assertions are not selected claims.
+    (ii) r0 is existential, and convergence is separately for each fixed
+    (p,q), with no uniform parameter assertion. For small r the tree can be of
     finite or affine type (all eigenvalues on the unit circle), where no
     eigenvalue exceeds 1, so the strict increase is stated only for
     r >= r0. (iii) Challenge.lean imports Mathlib only, so the Cartan
@@ -356,8 +427,8 @@ fidelity:
     arm of q-1 nodes; at (p,q) = (2,3) this is the labelling of the E_m
     statement of PALOMAR-2026-09-01-000005. For a tree the Coxeter
     polynomial is independent of the labelling and of the order of the
-    product (classical; not formalized). (iv) The reversal F* in (1) is
-    Polynomial.reverse; F_{p,q} has degree p+q-2 and nonzero constant term,
+    product (classical; not a selected result here). (iv) The reversal F*
+    in (1) is Polynomial.reverse; F_{p,q} has degree p+q-2 and nonzero constant term,
     so it is the full reversal. (v) Statements (2) and (5) restate, through
     (4), statements of the registered entry PALOMAR-2026-10-17-000013
     (see related_formalizations); they are re-proved here and not claimed
@@ -376,8 +447,9 @@ review:
   reviewers:
     - "Stephanie Alexander"
   notes: >-
-    The kernel and the axiom audit are the acceptance criteria. One
-    in-house adversarial mock-referee pass, automated (AI-assisted:
+    The kernel and the axiom audit are the acceptance criteria. The
+    original version received one in-house adversarial mock-referee
+    pass, automated (AI-assisted:
     Anthropic Claude, in Claude Code, under the author's direction),
     2026-11-27: it rebuilt the package from source (every project .olean
     rebuilt), re-ran #print axioms on all five compared theorems,
@@ -389,11 +461,20 @@ review:
     form of (5), the compact-only scope of Kellerhals-Liechti, the
     location of the growth-rate equation in PALOMAR-2026-10-17-000013,
     and citation precisions) were then checked against the source texts
-    in a second AI-assisted pass and are applied; no compared statement
-    changed. Gross-Hironaka-McMullen was read in the authors' manuscript
+    in a second AI-assisted pass and applied without changing that
+    version's compared statements. Gross-Hironaka-McMullen was read in
+    the authors' manuscript
     (theorem numbers as there; journal pages unchecked); Humphreys 1990
     and Hoffman-Smith 1975 were not read and are cited only through
-    citing texts. No external review yet.
+    citing texts. The present revision adds ChatGPT (GPT-6 Astra Pro)
+    assistance and parallel automated source/code reviews for the
+    spectral strengthening, research-interest framing and provenance
+    corrections. The strengthened revision was then freshly compiled
+    across all nine project modules; all five selected axiom audits
+    passed, and the Challenge/Solution statement signatures match
+    literally 5/5. Full Comparator and independent-kernel verification
+    are run by the pinned Palomar workflow on the public commit.
+    No external mathematical peer review is claimed.
 
 alignment:
   namespace: "StarLadders"
@@ -410,16 +491,18 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "For (p,q) != (2,2), exactly one real root L > 1 of F_{p,q}; L < 2."
-    - source: "Evripidou 2015 Thm 2.3(1), pp. 215-216, for (p,q) != (2,2); Evripidou 2015 Lemma 3.3, p. 219 (monotonicity)"
+    - source: "Evripidou 2015 Thm 2.3(1), pp. 215-216, for (p,q) != (2,2); Lemma 3.3, p. 219 (monotonicity); McMullen 2002 Prop. 5.3 and Cor. 5.4, pp. 168-169 (spectral identification)"
       lean: "StarLadders.star_ladder_limit"
       module: "Solution"
       status: "proved"
       note: >-
-        The largest real eigenvalue lambda_r of the Coxeter element of
-        T(p,q,r), r >= r0, lies in (1, L), increases strictly and tends to
-        L(p,q). Spectral-radius reading cited (McMullen 2002 Prop. 5.3,
-        Cor. 5.4; fidelity (i)); held at (2,3) by statement (21) of
-        PALOMAR-2026-09-01-000005.
+        For each fixed (p,q) != (2,2), the largest real eigenvalue lambda_r of
+        the Coxeter element of T(p,q,r), r >= r0, lies in (1,L), bounds
+        norm(z) for every complex characteristic root z, increases
+        strictly and tends to L(p,q). The bound is stated as
+        ((Matrix.charpoly c).map (Int.castRingHom Complex)).eval z = 0
+        implies norm(z) <= lambda_r. Thus the limit is for the actual
+        Coxeter spectral radii. The threshold r0 remains existential.
     - source: "Steinberg's formula (Floyd 1992 p. 479; Kellerhals 2013 (5-5)-(5-6)); the growth-rate equation is kernel-held in PALOMAR-2026-10-17-000013; only the equivalence of the two equations is proved here"
       lean: "StarLadders.star_limit_growth_equation"
       module: "Solution"
