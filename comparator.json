@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StarLadders.star_coxeter_poly",
+    "StarLadders.star_limit_exists_unique",
+    "StarLadders.star_ladder_limit",
+    "StarLadders.star_limit_growth_equation",
+    "StarLadders.star_limit_plastic_min"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,25 @@
+name = "star_ladders"
+defaultTargets = ["CoxElt", "StarTreeDet", "StarTreeCoxeter", "StarTreeLimit", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[lean_lib]]
+name = "CoxElt"
+
+[[lean_lib]]
+name = "StarTreeDet"
+
+[[lean_lib]]
+name = "StarTreeCoxeter"
+
+[[lean_lib]]
+name = "StarTreeLimit"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
